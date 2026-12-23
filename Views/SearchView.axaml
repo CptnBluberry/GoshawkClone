@@ -1,0 +1,195 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="CBE_Speaker_Manager.Views.SearchView"
+             x:DataType="vm:SearchViewModel">
+
+    <Design.DataContext>
+        <vm:SearchViewModel />
+    </Design.DataContext>
+
+    <UserControl.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#14422D"/>
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+            <Setter Property="BorderBrush" Value="#105666"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="SelectionBrush" Value="#D3968C"/>
+        </Style>
+        
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#14422D"/>
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+            <Setter Property="BorderBrush" Value="#105666"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#D3968C"/>
+            <Setter Property="Foreground" Value="#0A3323"/>
+            <Setter Property="BorderBrush" Value="#D3968C"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style Selector="Button.Warning">
+            <Setter Property="Background" Value="#D35858"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#D35858"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="300,*,320" Margin="20">
+        
+        <Border Grid.Column="0" Background="#226348" Padding="15" Margin="0,0,10,0"
+                CornerRadius="8" BorderBrush="#105666" BorderThickness="5">
+            <StackPanel Spacing="15">
+                <TextBlock Text="Search Speakers" FontSize="18" FontWeight="Bold" Margin="0,0,0,10" Foreground="#F7F4D5"/>
+                
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Search by Name, Company, or Topic" FontWeight="SemiBold" Foreground="#A8B890"/>
+                    <TextBox Text="{Binding SearchText}" PlaceholderText="e.g., Dick Moore, Energy, 2024"/>
+                </StackPanel>
+                
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Filter Options" FontWeight="SemiBold" Foreground="#A8B890"/>
+                    
+                    <CheckBox Content="Filter by Program" IsChecked="{Binding FilterProgramEnabled}" Foreground="#F7F4D5"/>
+                    <ComboBox ItemsSource="{Binding ProgramFilterOptions}" SelectedItem="{Binding FilterProgram}" Height="30" 
+                              IsEnabled="{Binding FilterProgramEnabled}"
+                              Margin="0,0,0,5"/>
+                    
+                    <CheckBox Content="Filter by Year" IsChecked="{Binding FilterYearEnabled}" Foreground="#F7F4D5"/>
+                    <TextBox Text="{Binding FilterYear}" PlaceholderText="e.g., 2024" 
+                             IsEnabled="{Binding FilterYearEnabled}"/>
+                    
+                    <CheckBox Content="Use Regular Expressions" IsChecked="{Binding UseRegex}" Foreground="#839958" Margin="0,5,0,0"/>
+                    <TextBlock Text="Example: .*Energy.* or ^D.* for names starting with D" FontSize="10" Foreground="#A8B890" TextWrapping="Wrap"/>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                    <Button Content="Clear" Command="{Binding ClearSearchCommand}" Width="80" Height="30"/>
+                    <Button Content="Search" Command="{Binding SearchCommand}" Width="80" Height="30"/>
+                </StackPanel>
+                
+                <Button Content="+ Add Speaker" Command="{Binding AddSpeakerCommand}" Height="35" Margin="0,5,0,0" Background="#839958"/>
+                
+                <Border Background="#105666" Padding="10" CornerRadius="4" BorderBrush="#105666" BorderThickness="2">
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#F7F4D5" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Background="#266348" Padding="15" CornerRadius="8" BorderBrush="#105666" BorderThickness="5" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,*">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <TextBlock Text="Search Results" FontSize="18" FontWeight="Bold" Foreground="#F7F4D5"/>
+                    <TextBlock Text="{Binding SearchResults.Count}" FontSize="18" FontWeight="Bold" Foreground="#839958"/>
+                </StackPanel>
+                
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,5">
+                    <ItemsControl ItemsSource="{Binding SearchResults}" Margin="0,0,10,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#0A3323" BorderBrush="#105666" BorderThickness="0,0,0,1" Padding="15" Margin="0,0,0,10" CornerRadius="4">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="#F7F4D5"/>
+                                            <TextBlock Text="(" FontSize="14" Foreground="#A8B890"/>
+                                            <TextBlock Text="{Binding AliasCount}" FontSize="14" Foreground="#A8B890"/>
+                                            <TextBlock Text=" alias(es)" FontSize="14" Foreground="#A8B890"/>
+                                            <TextBlock Text=")" FontSize="14" Foreground="#A8B890"/>
+                                        </StackPanel>
+                                        
+                                        <TextBlock Text="{Binding Affiliation}" FontSize="14" Foreground="#839958"/>
+                                        
+                                        <ItemsControl ItemsSource="{Binding Events}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#14422D" BorderBrush="#105666" BorderThickness="1" Padding="10" Margin="0,5,0,0" CornerRadius="4">
+                                                        <StackPanel>
+                                                            <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="#F7F4D5">
+                                                                <Run Text="{Binding ProgramName}"/>
+                                                                <Run Text=" - "/>
+                                                                <Run Text="{Binding Year}"/>
+                                                            </TextBlock>
+                                                            <TextBlock FontSize="12" Foreground="#A8B890">
+                                                                <Run Text="Location: "/>
+                                                                <Run Text="{Binding Location}"/>
+                                                            </TextBlock>
+                                                            <TextBlock FontSize="12" Foreground="#A8B890">
+                                                                <Run Text="Title: "/>
+                                                                <Run Text="{Binding TitleAtEvent}"/>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        
+                                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,15,0,0">
+                                            <Button Content="✏️ Edit" 
+                                                    Width="90" Height="32"
+                                                    Command="{Binding $parent[UserControl].DataContext.EditSpeakerCommand}"
+                                                    CommandParameter="{Binding SpeakerId}"/>
+                                            <Button Content="🗑️ Delete" 
+                                                    Width="90" Height="32" 
+                                                    Background="#D35858"
+                                                    Command="{Binding $parent[UserControl].DataContext.DeleteSpeakerCommand}"
+                                                    CommandParameter="{Binding SpeakerId}"/>
+                                            <Button Content="➕ Add to List" 
+                                                    Width="130" Height="32"
+                                                    Background="#839958"
+                                                    Command="{Binding $parent[UserControl].DataContext.AddToSelectionCommand}"
+                                                    CommandParameter="{Binding SpeakerId}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        
+        <!-- Selection List Panel -->
+        <Border Grid.Column="2" Background="#1A4D38" Padding="15" Margin="10,0,0,0" CornerRadius="8" BorderBrush="#105666" BorderThickness="5" MinWidth="280">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <!-- Header -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="📋 Selection List" FontSize="16" FontWeight="Bold" Foreground="#F7F4D5"/>
+                        <TextBlock Text="{Binding SelectedSpeakers.Count}" FontSize="16" FontWeight="Bold" Foreground="#839958"/>
+                    </StackPanel>
+                    <TextBlock Text="Speakers selected for export" FontSize="11" Foreground="#A8B890" Margin="0,5,0,0"/>
+                </StackPanel>
+                
+                <!-- Selection List -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,10">
+                    <ItemsControl ItemsSource="{Binding SelectedSpeakers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#0A3323" BorderBrush="#105666" BorderThickness="1" Padding="10" Margin="0,0,0,8" CornerRadius="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13" Foreground="#F7F4D5" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Content="✕" Width="28" Height="24" Background="#D35858" Command="{Binding $parent[UserControl].DataContext.RemoveFromSelectionCommand}" CommandParameter="{Binding SpeakerId}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                
+                <!-- Action Buttons -->
+                <StackPanel Grid.Row="2" Spacing="8">
+                    <Button Content="📄 Export to PDF" Height="35" Background="#839958" Command="{Binding $parent[UserControl].DataContext.ExportSelectionCommand}"/>
+                    <Button Content="Clear List" Height="30" Background="#D3968C" Command="{Binding $parent[UserControl].DataContext.ClearSelectionCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

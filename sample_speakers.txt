@@ -1,0 +1,44 @@
+CBE Speaker Import Sample Document
+===================================
+
+This document contains sample speaker information for testing the import functionality.
+
+Speaker 1: John Smith
+Title: Senior Software Engineer
+Company: Tech Solutions Inc.
+Bio: John has 10 years of experience in software development and specializes in cloud architecture.
+
+Speaker 2: Sarah Johnson
+Title: Product Manager
+Company: Innovation Labs
+Bio: Sarah leads product strategy for AI-powered solutions and has a background in data science.
+
+Speaker 3: Michael Chen
+Title: DevOps Architect
+Company: Cloud Systems Corp
+Bio: Michael is an expert in CI/CD pipelines and infrastructure automation with certifications in AWS and Azure.
+
+Speaker 4: Emily Davis
+Title: UX Designer
+Company: Design First
+Bio: Emily focuses on user-centered design and has worked on award-winning mobile applications.
+
+Speaker 5: Robert Wilson
+Title: Security Consultant
+Company: CyberSafe Solutions
+Bio: Robert specializes in application security and penetration testing with 15 years of industry experience.
+
+Speaker 6: Lisa Anderson
+Title: Data Scientist
+Company: Analytics Pro
+Bio: Lisa develops machine learning models for predictive analytics and has published research in AI ethics.
+
+Speaker 7: David Martinez
+Title: Full Stack Developer
+Company: WebTech Industries
+Bio: David builds scalable web applications using modern frameworks and microservices architecture.
+
+Speaker 8: Jennifer Lee
+Title: Agile Coach
+Company: Agile Excellence
+Bio: Jennifer helps teams adopt agile practices and has certified Scrum Master credentials.

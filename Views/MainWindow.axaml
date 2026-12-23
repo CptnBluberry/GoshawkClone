@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+        xmlns:views="using:CBE_Speaker_Manager.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="650"
+        x:Class="CBE_Speaker_Manager.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="CBE Speaker Manager v0.6 - Lily Pond Theme"
+        Background="#0A3323">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <DockPanel Background="#0A3323">
+        <!-- Navigation Tab Control -->
+        <TabControl x:Name="MainTabControl" DockPanel.Dock="Top" Margin="10" 
+                    Background="#14422D" 
+                    Foreground="#F7F4D5">
+            <TabItem Header="Home" Foreground="#F7F4D5">
+                <Border Background="#0A3323" Padding="60,40" CornerRadius="8">
+                    <StackPanel Spacing="25" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Greeting}" 
+                                   FontSize="24" 
+                                   HorizontalAlignment="Center"
+                                   FontWeight="Bold"
+                                   Foreground="#F7F4D5"/>
+                        
+                        <TextBlock Text="{Binding Status}" 
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#A8B890"/>
+                        
+                        <Button Content="Go to Search" 
+                                x:Name="GoToSearchButton"
+                                Click="OnGoToSearchClick"
+                                HorizontalAlignment="Center"
+                                Width="150"
+                                Background="#D3968C"
+                                Foreground="#0A3323"/>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+            
+            <TabItem Header="Search" Foreground="#F7F4D5">
+                <views:SearchView />
+            </TabItem>
+            
+            <TabItem Header="Events" Foreground="#F7F4D5">
+                <views:EventView />
+            </TabItem>
+            
+            <TabItem Header="Data" Foreground="#F7F4D5">
+                <views:DataView />
+            </TabItem>
+        </TabControl>
+
+        <!-- Persistent Import Buttons (outside tabs) -->
+        <Border DockPanel.Dock="Bottom" Background="#14422D" Padding="15" CornerRadius="8" Margin="10">
+            <StackPanel Orientation="Horizontal" Spacing="15" HorizontalAlignment="Center">
+                <TextBlock Text="📥 Quick Import:" FontSize="14" FontWeight="Bold" Foreground="#F7F4D5" VerticalAlignment="Center"/>
+                <Button Content="📄 Import from JSON" x:Name="ImportJsonButton" Click="OnImportJsonClick" 
+                        Background="#4CAF50" Foreground="#0A3323" FontWeight="Bold" Padding="15,8" CornerRadius="4"/>
+                <Button Content="📝 Import from Docs" x:Name="ImportDocsButton" Click="OnImportDocsClick" 
+                        Background="#9C27B0" Foreground="White" FontWeight="Bold" Padding="15,8" CornerRadius="4"/>
+            </StackPanel>
+        </Border>
+    </DockPanel>
+
+</Window>

@@ -1,0 +1,262 @@
+<userControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="CBE_Speaker_Manager.Views.EventView"
+             x:DataType="vm:EventViewModel">
+
+    <userControl.Styles>
+        <Style Selector="TextBlock.section-header">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="#0A3323"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.secondary-btn">
+            <Setter Property="Background" Value="#1D523D"/>
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+        </Style>
+        <Style Selector="Button.danger-btn">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Border.event-card">
+            <Setter Property="Background" Value="#14422D"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style Selector="Border.session-card">
+            <Setter Property="Background" Value="#1D523D"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style Selector="Button.session-action-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#A8B890"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+        </Style>
+    </userControl.Styles>
+
+    <Grid Background="#0A3323">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel: Event List -->
+        <Border Grid.Column="0" Background="#14422D" Padding="15" CornerRadius="8" Margin="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Spacing="10" Margin="0,0,0,15">
+                    <TextBlock Text="Events" FontSize="24" FontWeight="Bold" Foreground="#F7F4D5"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:Name="NewEventButton" Content="+ New Event" Classes="primary-btn" HorizontalAlignment="Stretch"/>
+                        <Button x:Name="ManageProgramsButton" Content="Programs" Classes="secondary-btn" Width="100"/>
+                        <!-- Button x:Name="ImportSpeakersButton" Content="Import" Classes="secondary-btn" Width="70"/--> <!-- Disabled: Use JSON import in Data view -->
+                    </StackPanel>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding EventList}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1D523D" CornerRadius="4" Padding="12" Margin="0,0,0,8"
+                                        PointerEntered="OnEventItemPointerEntered" PointerExited="OnEventItemPointerExited" Tapped="OnEventItemTapped">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Foreground="#F7F4D5"/>
+                                        <TextBlock Text="{Binding Location}" FontSize="12" Foreground="#A8B890" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="2" Text="{Binding StatusMessage}" FontSize="12" Foreground="#A8B890" Margin="0,10,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Right Panel: Event Detail -->
+        <Border Grid.Column="1" Background="#14422D" Padding="15" CornerRadius="8" Margin="10">
+            <Grid>
+                <!-- New Event Form -->
+                <ScrollViewer x:Name="NewEventForm" VerticalScrollBarVisibility="Auto" IsVisible="False">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="Create New Event" Classes="section-header"/>
+                        <StackPanel>
+                            <TextBlock Text="Program" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="ProgramComboBox"
+                                      ItemsSource="{Binding Programs}"
+                                      SelectedItem="{Binding NewEventProgramName}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Year" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <TextBox x:Name="YearTextBox" Text="{Binding NewEventYear}" Width="100"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Dates" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <DatePicker x:Name="StartDatePicker" SelectedDate="{Binding NewEventStartDatePicker}" Width="180"/>
+                                <TextBlock Text="to" Foreground="#A8B890" VerticalAlignment="Center"/>
+                                <DatePicker x:Name="EndDatePicker" SelectedDate="{Binding NewEventEndDatePicker}" Width="180"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Location" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <TextBox x:Name="LocationTextBox" Text="{Binding NewEventLocation}" PlaceholderText="e.g., Moscow, ID"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,20,0,0">
+                            <Button x:Name="SaveEventButton" Content="Save Event" Classes="primary-btn"/>
+                            <Button x:Name="CancelButton" Content="Cancel" Background="#666" Foreground="White" Padding="15,8" CornerRadius="4"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Event Detail View with Sessions -->
+                <ScrollViewer x:Name="EventDetailView" VerticalScrollBarVisibility="Auto" IsVisible="False">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="{Binding SelectedEvent.ProgramName}" Classes="section-header"/>
+                        <Border Classes="event-card">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="Program: " Foreground="#A8B890"/><TextBlock Text="{Binding SelectedEvent.ProgramName}" Foreground="#F7F4D5"/></StackPanel>
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="Year: " Foreground="#A8B890"/><TextBlock Text="{Binding SelectedEvent.Year}" Foreground="#F7F4D5"/></StackPanel>
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="Location: " Foreground="#A8B890"/><TextBlock Text="{Binding SelectedEvent.Location}" Foreground="#F7F4D5"/></StackPanel>
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="Sessions: " Foreground="#A8B890"/><TextBlock Text="{Binding SelectedEvent.Sessions.Count}" Foreground="#F7F4D5"/></StackPanel>
+                                <StackPanel Orientation="Horizontal"><TextBlock Text="Speakers: " Foreground="#A8B890"/><TextBlock Text="{Binding SelectedEvent.SpeakerEvents.Count}" Foreground="#F7F4D5"/></StackPanel>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Sessions Section -->
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                                <TextBlock Text="Sessions" Classes="section-header"/>
+                                <Button x:Name="AddSessionButton" Content="+ New Session" Classes="secondary-btn" FontSize="12"/>
+                                <!-- Button x:Name="ImportButton" Content="📥 Import" Classes="secondary-btn" FontSize="12" Width="90" /--> <!-- Disabled: Use JSON import in Data view -->
+                                <Button x:Name="ToggleViewButton" Content="📅 Calendar" Classes="secondary-btn" FontSize="12" Width="90"/>
+                                <Button x:Name="ExportPdfButton" Content="📄 Export PDF" Classes="secondary-btn" FontSize="12" Width="110"/>
+                            </StackPanel>
+                            
+                            <!-- View Toggle Indicator -->
+                            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                                <TextBlock x:Name="CurrentViewText" Text="List View" FontSize="12" Foreground="#A8B890" VerticalAlignment="Center"/>
+                                <!-- Week Navigation (visible in Calendar View) -->
+                                <StackPanel x:Name="WeekNavigationPanel" Orientation="Horizontal" Spacing="5" IsVisible="False">
+                                    <Button x:Name="PreviousWeekButton" Content="&#xE70E;" FontFamily="Segoe MDL2 Assets" Classes="secondary-btn" FontSize="12" Width="30" Height="24"/>
+                                    <TextBlock x:Name="WeekDateText" Text="Week of Jan 15, 2024" FontSize="12" Foreground="#F7F4D5" VerticalAlignment="Center" Margin="10,0,10,0"/>
+                                    <Button x:Name="NextWeekButton" Content="&#xE70F;" FontFamily="Segoe MDL2 Assets" Classes="secondary-btn" FontSize="12" Width="30" Height="24"/>
+                                </StackPanel>
+                            </StackPanel>
+                            
+                            <!-- Day Tabs (List View Only) -->
+                            <ScrollViewer x:Name="DayTabsScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,10" IsVisible="True">
+                                <StackPanel x:Name="DayTabsPanel" Orientation="Horizontal" Spacing="5"/>
+                            </ScrollViewer>
+                            
+                            <!-- Sessions List -->
+                            <Border x:Name="SessionsListPanel" Background="#14422D" CornerRadius="6" Padding="10">
+                                <ItemsControl x:Name="SessionsItemsControl" ItemsSource="{Binding SelectedSessions}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Classes="session-card">
+                                                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+                                                    <!-- Time -->
+                                                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding TimeDisplay}" Foreground="#4CAF50" FontWeight="Bold" FontSize="13"/>
+                                                    <!-- Title -->
+                                                    <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding Title}" Foreground="#F7F4D5" FontWeight="SemiBold" Margin="15,0,0,0" VerticalAlignment="Center"/>
+                                                    <!-- Type Badge -->
+                                                    <Border Grid.Column="2" Grid.Row="0" Background="#2D6B4D" CornerRadius="3" Padding="6,2">
+                                                        <TextBlock Text="{Binding SessionType}" FontSize="10" Foreground="#F7F4D5"/>
+                                                    </Border>
+                                                    <!-- Speakers & Room -->
+                                                    <StackPanel Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                                                        <TextBlock Text="{Binding SpeakersDisplay}" FontSize="11" Foreground="#A8B890"/>
+                                                        <TextBlock Text="|" Foreground="#666"/>
+                                                        <TextBlock Text="{Binding RoomDisplay}" FontSize="11" Foreground="#A8B890"/>
+                                                    </StackPanel>
+                                                    <!-- Action Buttons -->
+                                                    <StackPanel Grid.Column="2" Grid.Row="1" Orientation="Horizontal" Spacing="5" Margin="0,6,0,0">
+                                                        <Button Content="↑" Classes="session-action-btn" Command="{Binding MoveUpCommand}"/>
+                                                        <Button Content="↓" Classes="session-action-btn" Command="{Binding MoveDownCommand}"/>
+                                                        <Button Content="Edit" Classes="session-action-btn" Click="OnSessionEditClicked"/>
+                                                        <Button Content="Delete" Classes="session-action-btn" 
+                                                                Command="{Binding $parent[ScrollViewer].DataContext.DeleteSessionCommand}"
+                                                                CommandParameter="{Binding}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Border>
+                            
+                            <!-- Calendar Grid View -->
+                            <Border x:Name="CalendarGridViewPanel" Background="#14422D" CornerRadius="6" Padding="10" IsVisible="False" Margin="0,0,0,10">
+                                <ScrollViewer x:Name="CalendarScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                    <Grid x:Name="CalendarGrid" ColumnDefinitions="Auto,*,*,*,*,*,*,*" RowDefinitions="Auto,*">
+                                        <!-- Time Axis Header -->
+                                        <Border Grid.Row="0" Grid.Column="0" Background="#1D523D" Padding="5">
+                                            <TextBlock Text="Time" Foreground="#F7F4D5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        </Border>
+                                        <!-- Day headers will be populated dynamically -->
+                                        <!-- Time Labels -->
+                                        <Border Grid.Row="1" Grid.Column="0" Background="#14422D" Width="60">
+                                            <ItemsControl ItemsSource="{Binding TimeLabels}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" Foreground="#A8B890" FontSize="10" Padding="5,2" HorizontalAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+                                        <!-- Day headers and session blocks will be populated dynamically -->
+                                    </Grid>
+                                </ScrollViewer>
+                            </Border>
+                        </StackPanel>
+                        
+                        <Button x:Name="DeleteEventButton" Content="Delete Event" Classes="danger-btn" Margin="0,20,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Empty State -->
+                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="True">
+                    <TextBlock Text="Select an event from the list or create a new one" Foreground="#A8B890" FontSize="16" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</userControl>
+

@@ -1,0 +1,32 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CBE_Speaker_Manager.App"
+             xmlns:local="using:CBE_Speaker_Manager"
+             RequestedThemeVariant="Dark">
+             
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <Fluent2Theme />
+    </Application.Styles>
+    
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Lily Pond Theme - Custom Color Palette -->
+            <Color x:Key="CustomBackgroundColor">#0A3323</Color>
+            <Color x:Key="CustomSecondaryBackgroundColor">#14422D</Color>
+            <Color x:Key="CustomAccentColor">#D3968C</Color>
+            <Color x:Key="CustomAccentColor2">#839958</Color>
+            <Color x:Key="CustomAccentColor3">#105666</Color>
+            <Color x:Key="CustomTextColor">#F7F4D5</Color>
+            <Color x:Key="CustomTextSecondaryColor">#A8B890</Color>
+            
+            <SolidColorBrush x:Key="ThemeBackgroundBrush" Color="#0A3323"/>
+            <SolidColorBrush x:Key="ThemeControlBackgroundBrush" Color="#14422D"/>
+            <SolidColorBrush x:Key="ThemeAccentBrush" Color="#D3968C"/>
+            <SolidColorBrush x:Key="ThemeTextBrush" Color="#F7F4D5"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

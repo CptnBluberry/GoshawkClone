@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="400"
+        x:Class="CBE_Speaker_Manager.Views.ProgramsDialog"
+        x:DataType="vm:ProgramsViewModel"
+        Title="Manage Programs"
+        Width="500" Height="400"
+        WindowStartupLocation="CenterOwner">
+    
+    <Window.Styles>
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="#0A3323"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.danger-btn">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+    </Window.Styles>
+    
+    <Border Background="#0A3323" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Header -->
+            <TextBlock Grid.Row="0" Text="Manage Programs" FontSize="20" FontWeight="Bold" Foreground="#F7F4D5" Margin="0,0,0,15"/>
+            
+            <!-- Program List -->
+            <Border Grid.Row="1" Background="#14422D" Padding="10" CornerRadius="8" Margin="0,0,0,15">
+                <ItemsControl ItemsSource="{Binding Programs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#1D523D" CornerRadius="4" Padding="10" Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="{Binding Name}" Foreground="#F7F4D5" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Delete" Classes="danger-btn" Margin="10,0,0,0"
+                                            Command="{Binding $parent[ItemsControl].DataContext.DeleteProgramCommand}" 
+                                            CommandParameter="{Binding}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+            
+            <!-- Add Program Form -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+                <TextBox x:Name="NewProgramTextBox" Text="{Binding NewProgramName}" PlaceholderText="Enter program name" Width="300"/>
+                <Button x:Name="AddProgramButton" Content="Add Program" Classes="primary-btn" 
+                        Command="{Binding AddProgramCommand}"/>
+            </StackPanel>
+            
+            <!-- Close Button -->
+            <Button Grid.Row="3" Content="Close" Classes="secondary-btn" HorizontalAlignment="Center" 
+                    Margin="0,20,0,0" Click="CloseButton_Click"/>
+        </Grid>
+    </Border>
+</Window>

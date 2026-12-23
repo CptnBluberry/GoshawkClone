@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="300"
+        x:Class="CBE_Speaker_Manager.Views.DeleteConfirmationDialog"
+        WindowStartupLocation="CenterOwner"
+        Width="450" Height="300"
+        CanResize="False">
+    
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#D3968C"/>
+            <Setter Property="Foreground" Value="#0A3323"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style Selector="Button.Warning">
+            <Setter Property="Background" Value="#D35858"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+    </Window.Styles>
+    
+    <Border Background="#226348" Padding="20" CornerRadius="8">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+            <!-- Header -->
+            <TextBlock Grid.Row="0" 
+                       Text="Confirm Delete" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Foreground="#F7F4D5"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+            
+            <!-- Message -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,15">
+                <TextBlock x:Name="MessageText" 
+                           TextWrapping="Wrap" 
+                           FontSize="14"
+                           Foreground="#A8B890"/>
+            </ScrollViewer>
+            
+            <!-- Buttons -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                <Button Content="Cancel" Click="OnCancel"/>
+                <Button Classes="Warning" Content="Delete" Click="OnDelete"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

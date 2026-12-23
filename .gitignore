@@ -1,0 +1,33 @@
+# Environment files with actual secrets
+.env
+
+# Database files (optional - remove if you want to commit the database)
+*.db
+*.db-shm
+*.db-wal
+
+# User secrets and API keys
+*.key
+*.pem
+
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# Rider
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="CBE_Speaker_Manager.Views.ImportReviewView"
+             x:DataType="vm:ImportViewModel">
+    <Grid Background="#0A3323" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Review Imported Speakers" FontSize="24" FontWeight="Bold" Foreground="#F7F4D5" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Background="#14422D" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <StackPanel Spacing="5">
+                <TextBlock Text="{Binding SelectedSession.FileName}" FontSize="16" FontWeight="SemiBold" Foreground="#F7F4D5"/>
+                <StackPanel Orientation="Horizontal" Spacing="15">
+                    <TextBlock Text="{Binding SelectedSession.Speakers.Count, StringFormat={}{0} Speakers}" Foreground="#4CAF50"/>
+                    <TextBlock Text="{Binding SelectedSession.HighConfidenceMatches, StringFormat={}{0} High Confidence}" Foreground="#FF9800"/>
+                    <TextBlock Text="{Binding SelectedSession.NewSpeakers, StringFormat={}{0} New}" Foreground="#2196F3"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding SelectedSession.Speakers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#14422D" CornerRadius="6" Padding="15" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+                                <StackPanel Grid.Column="0" Spacing="3">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#F7F4D5"/>
+                                    <TextBlock Text="{Binding Affiliation}" FontSize="12" Foreground="#A8B890"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding ConfidenceLevel}" Foreground="#4CAF50" VerticalAlignment="Center" Margin="10,0"/>
+                                <TextBlock Grid.Column="2" Text="{Binding ExistingSpeakerName}" Foreground="#2196F3" VerticalAlignment="Center" Margin="10,0"/>
+                                <ComboBox Grid.Column="3" Width="120" 
+                                          SelectedItem="{Binding SelectedAction}" 
+                                          Background="#1D523D" 
+                                          Foreground="#F7F4D5"
+                                          ItemsSource="{Binding Actions}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,15,0,0">
+            <Button Content="Generate Preview" Command="{Binding GeneratePreviewCommand}" Background="#1D523D" Foreground="#F7F4D5" Padding="15,10" CornerRadius="4"/>
+            <Button Content="Commit Import" Command="{Binding CommitImportCommand}" Background="#4CAF50" Foreground="#0A3323" FontWeight="Bold" Padding="20,12" CornerRadius="4"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,234 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+             xmlns:views="using:CBE_Speaker_Manager.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="CBE_Speaker_Manager.Views.DataView"
+             x:DataType="vm:DataViewModel">
+
+    <Design.DataContext>
+        <vm:DataViewModel />
+    </Design.DataContext>
+
+    <UserControl.Resources>
+    </UserControl.Resources>
+
+    <Grid Background="#0A3323" RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Statistics Dashboard -->
+        <Border Grid.Row="0" Background="#14422D" CornerRadius="8" Margin="10">
+            <Grid ColumnDefinitions="*,*,*,*,*" Margin="15">
+                <!-- Total Speakers -->
+                <StackPanel Grid.Column="0" Spacing="5" HorizontalAlignment="Center">
+                    <TextBlock Text="👥 Speakers" FontSize="12" Foreground="#A8B890" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding TotalSpeakers}" FontSize="28" FontWeight="Bold" Foreground="#F7F4D5" HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="0" Width="1" Fill="#A8B890" HorizontalAlignment="Right" Margin="5,0"/>
+                
+                <!-- Total Events -->
+                <StackPanel Grid.Column="1" Spacing="5" HorizontalAlignment="Center">
+                    <TextBlock Text="📅 Events" FontSize="12" Foreground="#A8B890" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding TotalEvents}" FontSize="28" FontWeight="Bold" Foreground="#F7F4D5" HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="1" Width="1" Fill="#A8B890" HorizontalAlignment="Right" Margin="5,0"/>
+                
+                <!-- Total Sessions -->
+                <StackPanel Grid.Column="2" Spacing="5" HorizontalAlignment="Center">
+                    <TextBlock Text="🎯 Sessions" FontSize="12" Foreground="#A8B890" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding TotalSessions}" FontSize="28" FontWeight="Bold" Foreground="#F7F4D5" HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="2" Width="1" Fill="#A8B890" HorizontalAlignment="Right" Margin="5,0"/>
+                
+                <!-- Import Sessions -->
+                <StackPanel Grid.Column="3" Spacing="5" HorizontalAlignment="Center">
+                    <TextBlock Text="📥 Imports" FontSize="12" Foreground="#A8B890" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding ImportSessionCount}" FontSize="28" FontWeight="Bold" Foreground="#F7F4D5" HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <Rectangle Grid.Column="3" Width="1" Fill="#A8B890" HorizontalAlignment="Right" Margin="5,0"/>
+                
+                <!-- Data Quality Issues -->
+                <StackPanel Grid.Column="4" Spacing="5" HorizontalAlignment="Center">
+                    <TextBlock Text="⚠️ Issues" FontSize="12" Foreground="#A8B890" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding DataQualityIssues}" FontSize="28" FontWeight="Bold" Foreground="#f44336" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Database Backup/Restore Buttons -->
+        <Border Grid.Row="1" Background="#14422D" CornerRadius="8" Margin="10" Padding="15">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" VerticalAlignment="Top">
+                <TextBlock Grid.Column="0" Text="📊 Database Management" FontSize="16" FontWeight="Bold" Foreground="#F7F4D5" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="💾 Export DB" Command="{Binding ExportDatabaseCommand}" 
+                        Background="#4CAF50" Foreground="White" Padding="15,8" Margin="10,0,5,0" VerticalAlignment="Center"/>
+                <Button Grid.Column="2" Content="📥 Export CSV" Command="{Binding ExportToCsvCommand}" 
+                        Background="#2196F3" Foreground="White" Padding="15,8" Margin="5,0,5,0" VerticalAlignment="Center"/>
+                <Button Grid.Column="3" Content="📤 Import DB" Command="{Binding ImportDatabaseCommand}" 
+                        Background="#FF9800" Foreground="White" Padding="15,8" Margin="5,0,5,0" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content - Tab Control -->
+        <TabControl Grid.Row="2" Margin="10" Background="#14422D" Foreground="#F7F4D5"
+                    MaxHeight="600">
+            <!-- Import History Tab -->
+            <TabItem Header="📥 Import History">
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Filter Bar -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+                        <TextBlock Text="Filter:" VerticalAlignment="Center" Foreground="#A8B890"/>
+                        <ComboBox SelectedItem="{Binding ImportFilter}" Width="150">
+                            <ComboBoxItem Content="All"/>
+                            <ComboBoxItem Content="Completed"/>
+                            <ComboBoxItem Content="Needs Review"/>
+                            <ComboBoxItem Content="Failed"/>
+                        </ComboBox>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button Content="🔄 Refresh" Command="{Binding RefreshDataCommand}" Background="#D3968C" Foreground="#0A3323" Padding="10,5"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Import History List -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ListBox ItemsSource="{Binding ImportHistory}" 
+                                 Background="Transparent" BorderThickness="0"
+                                 SelectedItem="{Binding SelectedImportSession}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E1E1E" CornerRadius="4" Margin="5" Padding="15">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="5">
+                                            <TextBlock Text="{Binding FileName}" Foreground="#F7F4D5" FontSize="14" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding StatusDisplay}" Foreground="#A8B890" FontSize="12"/>
+                                            <TextBlock Text="{Binding CreatedAt, StringFormat='Imported: {0:yyyy-MM-dd HH:mm}'}" Foreground="#A8B890" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                            <TextBlock Text="{Binding SpeakerCount, StringFormat='👥 {0} speakers'}" Foreground="#A8B890" FontSize="12"/>
+                                            <Button Content="🗑️ Delete" Command="{Binding $parent[UserControl].DataContext.DeleteImportSessionCommand}"
+                                                    CommandParameter="{Binding}" Background="#f44336" Foreground="White"
+                                                    Padding="8,5" Margin="2"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+            
+            <!-- Speakers Tab -->
+            <TabItem Header="👥 Speakers">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ListBox ItemsSource="{Binding Speakers}" 
+                             Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E1E1E" CornerRadius="4" Margin="5" Padding="15">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="5">
+                                            <TextBlock Text="{Binding Name}" Foreground="#F7F4D5" FontSize="14" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding DisplayAffiliation}" Foreground="#A8B890" FontSize="12"/>
+                                            <TextBlock Text="{Binding DisplayEvents, StringFormat='📅 {0} events | 👤 {1} aliases'}" Foreground="#A8B890" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                            <Button Content="✏️ Edit" Command="{Binding $parent[TabControl].DataContext.EditSpeakerCommand}"
+                                                    CommandParameter="{Binding}" Background="#2196F3" Foreground="White"
+                                                    Padding="8,5" Margin="2"/>
+                                            <Button Content="🗑️ Delete" Command="{Binding $parent[TabControl].DataContext.DeleteSpeakerCommand}"
+                                                    CommandParameter="{Binding}" Background="#f44336" Foreground="White"
+                                                    Padding="8,5" Margin="2"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </TabItem>
+            
+            <!-- Sessions Tab -->
+            <TabItem Header="🎯 Sessions">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ListBox ItemsSource="{Binding Sessions}" 
+                             Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E1E1E" CornerRadius="4" Margin="5" Padding="15">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="5">
+                                            <TextBlock Text="{Binding Title}" Foreground="#F7F4D5" FontSize="14" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding EventName}" Foreground="#A8B890" FontSize="12"/>
+                                            <TextBlock Text="{Binding TimeDisplay, StringFormat='🕐 {0} | {1}'}" Foreground="#A8B890" FontSize="11">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}🕐 {0} | {1}">
+                                                        <Binding Path="TimeDisplay"/>
+                                                        <Binding Path="DateDisplay"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                            <TextBlock Text="{Binding SpeakerCount, StringFormat='👥 {0} speakers'}" Foreground="#A8B890" FontSize="12" Margin="0,0,10,0"/>
+                                            <Button Content="👁️ View" Command="{Binding $parent[UserControl].DataContext.ViewSessionCommand}"
+                                                    CommandParameter="{Binding}" Background="#4CAF50" Foreground="White"
+                                                    Padding="8,5" Margin="2"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </TabItem>
+            
+            <!-- Issues Tab -->
+            <TabItem Header="⚠️ Issues">
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Header -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+                        <TextBlock Text="{Binding DataQualityIssues}" FontSize="18" FontWeight="Bold" Foreground="#f44336"/>
+                        <TextBlock Text=" issues found" FontSize="16" Foreground="#A8B890" VerticalAlignment="Center"/>
+                        <Button Content="🔍 Run Check" Command="{Binding RunDataQualityCheckCommand}" 
+                                Background="#D3968C" Foreground="#0A3323" Padding="15,5" Margin="20,0,0,0"/>
+                    </StackPanel>
+                    
+                    <!-- Issues List -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ListBox ItemsSource="{Binding Issues}" 
+                                 Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E1E1E" CornerRadius="4" Margin="5" Padding="15">
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <TextBlock Grid.Column="0" Text="⚠️" FontSize="20" Margin="0,0,10,0"/>
+                                        <StackPanel Grid.Column="1" Spacing="5">
+                                            <TextBlock Text="{Binding Description}" Foreground="#F7F4D5" FontSize="14"/>
+                                            <TextBlock Text="{Binding FixSuggestion}" Foreground="#A8B890" FontSize="12" FontStyle="Italic"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Content="Fix" Command="{Binding $parent[UserControl].DataContext.FixIssueCommand}"
+                                                CommandParameter="{Binding}" Background="#4CAF50" Foreground="White"
+                                                Padding="10,5" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="#14422D" Padding="15" CornerRadius="8" Margin="10">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#A8B890" FontSize="12" VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+

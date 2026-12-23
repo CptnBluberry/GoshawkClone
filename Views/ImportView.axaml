@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+             x:Class="CBE_Speaker_Manager.Views.ImportView"
+             x:DataType="vm:ImportViewModel">
+    <Grid Background="#0A3323" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Text="Import Speakers from Document" FontSize="24" FontWeight="Bold" Foreground="#F7F4D5" Margin="0,0,0,20"/>
+        
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="15">
+                <Border Background="#14422D" CornerRadius="8" Padding="30">
+                    <StackPanel HorizontalAlignment="Center" Spacing="10">
+                        <TextBlock Text="📄" FontSize="48"/>
+                        <TextBlock Text="Select a Word or PDF file to import speakers" FontSize="16" Foreground="#F7F4D5" HorizontalAlignment="Center"/>
+                        <Button Content="Browse Files" Classes="secondary-btn" HorizontalAlignment="Center" Click="OnBrowseFilesClicked"/>
+                    </StackPanel>
+                </Border>
+                
+                <TextBlock Text="{Binding CurrentFileName}" FontSize="14" Foreground="#A8B890"/>
+                
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Start Import" Command="{Binding StartImportCommand}" Background="#4CAF50" Foreground="#0A3323" FontWeight="Bold" Padding="20,12" CornerRadius="4"/>
+                    <Button Content="Clear" Command="{Binding ClearSelectionCommand}" Background="#1D523D" Foreground="#F7F4D5" Padding="15,10" CornerRadius="4"/>
+                </StackPanel>
+                
+                <!-- Import Preview Section (shown after import) -->
+                <Border Background="#14422D" CornerRadius="8" Padding="20" Margin="0,15,0,0" IsVisible="{Binding HasImportSession}">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Import Preview" FontSize="18" FontWeight="SemiBold" Foreground="#F7F4D5"/>
+                        
+                        <!-- Summary Stats -->
+                        <Border Background="#1D523D" CornerRadius="6" Padding="15">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <TextBlock Text="{Binding DetectedSpeakersCount, StringFormat={}{0} Speakers Detected}" FontSize="16" FontWeight="SemiBold" Foreground="#4CAF50"/>
+                                    <TextBlock Text="{Binding DuplicateCount, StringFormat={}{0} Potential Duplicates}" FontSize="14" Foreground="#FF9800"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Speaker List Preview -->
+                        <Border Background="#0D291C" CornerRadius="6" Padding="10">
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Detected Speakers:" FontSize="14" FontWeight="SemiBold" Foreground="#A8B890"/>
+                                <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding ImportSessions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#14422D" CornerRadius="4" Padding="10" Margin="0,3">
+                                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                                                        <StackPanel Grid.Column="0" Spacing="3">
+                                                            <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" Foreground="#F7F4D5"/>
+                                                            <TextBlock Text="{Binding CreatedAt, StringFormat=Imported: {0:yyyy-MM-dd HH:mm}}" FontSize="11" Foreground="#A8B890"/>
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" Text="{Binding Speakers.Count, StringFormat={}{0} speakers}" FontSize="12" Foreground="#4CAF50" VerticalAlignment="Center" Margin="10,0"/>
+                                                        <TextBlock Grid.Column="2" Text="{Binding NewSpeakers, StringFormat={}{0} New}" FontSize="12" Foreground="#2196F3" VerticalAlignment="Center" Margin="10,0"/>
+                                                        <Button Grid.Column="3" Content="Review" Width="80" Height="30" Background="#1D523D" Foreground="#F7F4D5" Click="OnReviewClicked" CommandParameter="{Binding}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Action Buttons -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                            <Button Content="Generate Preview" Command="{Binding GeneratePreviewCommand}" Background="#1D523D" Foreground="#F7F4D5" Padding="15,10" CornerRadius="4"/>
+                            <Button Content="Commit Import" Command="{Binding CommitImportCommand}" Background="#4CAF50" Foreground="#0A3323" FontWeight="Bold" Padding="20,12" CornerRadius="4"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <TextBlock Text="{Binding StatusMessage}" FontSize="14" Foreground="#A8B890"/>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- Processing Overlay -->
+        <Border Background="#0A3323CC" IsVisible="{Binding IsProcessing}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+                <TextBlock Text="⏳" FontSize="48"/>
+                <TextBlock Text="Processing..." FontSize="18" Foreground="#F7F4D5"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

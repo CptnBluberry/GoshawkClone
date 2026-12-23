@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CBE_Speaker_Manager.ViewModels"
+        xmlns:models="using:CBE_Speaker_Manager.Models"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="500"
+        x:Class="CBE_Speaker_Manager.Views.SessionDialog"
+        x:DataType="vm:SessionDialogViewModel"
+        Title="Session"
+        Width="600" Height="500"
+        WindowStartupLocation="CenterOwner">
+    
+    <Window.Styles>
+        <Style Selector="Button.primary-btn">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="#0A3323"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="Button.secondary-btn">
+            <Setter Property="Background" Value="#1D523D"/>
+            <Setter Property="Foreground" Value="#F7F4D5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+    </Window.Styles>
+    
+    <Border Background="#0A3323" Padding="20">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <TextBlock Grid.Row="0" Text="New Session" FontSize="20" FontWeight="Bold" Foreground="#F7F4D5" Margin="0,0,0,20"/>
+            
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="15">
+                    <StackPanel>
+                        <TextBlock Text="Title *" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding Title}" PlaceholderText="e.g., The Future of Energy"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="15">
+                        <StackPanel Width="200">
+                            <TextBlock Text="Start Time" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <TimePicker SelectedTime="{Binding StartTime}" Width="120"/>
+                        </StackPanel>
+                        <StackPanel Width="200">
+                            <TextBlock Text="End Time" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                            <TimePicker SelectedTime="{Binding EndTime}" Width="120"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <TextBlock Text="Room/Location" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding Room}" PlaceholderText="e.g., Conference Room A"/>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <TextBlock Text="Type" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                        <ComboBox ItemsSource="{Binding SessionTypes}" SelectedItem="{Binding SelectedSessionType}" Width="200"/>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <TextBlock Text="Date" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                        <DatePicker SelectedDate="{Binding SelectedSessionDatePicker}" Width="200"/>
+                        <TextBlock Text="{Binding SelectedDayOfWeek}" FontSize="11" Foreground="#A8B890" Margin="0,4,0,0" FontStyle="Italic"/>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <TextBlock Text="Speakers" Foreground="#F7F4D5" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding SpeakerSearchText}" PlaceholderText="Type to search speakers..."/>
+                        <Border Background="#14422D" CornerRadius="4" Padding="10" Margin="0,5,0,0" MaxHeight="150">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding FilteredSpeakers}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#1D523D" CornerRadius="4" Padding="10" Margin="0,2"
+                                                    PointerEntered="OnSpeakerItemPointerEntered" 
+                                                    PointerExited="OnSpeakerItemPointerExited" 
+                                                    Tapped="OnSpeakerItemTapped">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" Foreground="#F7F4D5"/>
+                                                    <TextBlock Text="{Binding Affiliation}" FontSize="11" Foreground="#A8B890"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                        <TextBlock Text="Selected Speakers:" Foreground="#F7F4D5" Margin="0,10,0,5"/>
+                        <ItemsControl ItemsSource="{Binding SelectedSpeakers}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:Speaker">
+                                    <Border Background="#4CAF50" CornerRadius="12" Padding="8,4" Margin="0,0,8,8">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{Binding Name}" Foreground="#0A3323" VerticalAlignment="Center"/>
+                                            <Button Content="×" 
+                                                    Foreground="#0A3323" 
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    FontSize="14"
+                                                    Padding="2,0"
+                                                    Width="16"
+                                                    Height="16"
+                                                    Command="{Binding $parent[ItemsControl].DataContext.RemoveSpeakerCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    ToolTip.Tip="Remove speaker"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="(Click speaker from search to add, right-click to remove)" FontSize="10" Foreground="#A8B890" Margin="0,5,0,0" FontStyle="Italic"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+            
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,20,0,0" HorizontalAlignment="Right">
+                <Button Content="Cancel" Classes="secondary-btn" Command="{Binding CloseCommand}" CommandParameter="{x:False}"/>
+                <Button Content="Save" Classes="primary-btn" Command="{Binding CloseCommand}" CommandParameter="{x:True}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
